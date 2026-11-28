@@ -30,10 +30,6 @@ impl ChaCha20DecryptionImpl {
     }
 
     pub fn execute(&self) -> anyhow::Result<()> {
-        if self.ciphertexts.is_empty() {
-            return Err(IOError::NoGivenFile.into());
-        }
-
         let key = self.load_key(&self.chacha20_key_file)?;
 
         for ciphertext in &self.ciphertexts {
