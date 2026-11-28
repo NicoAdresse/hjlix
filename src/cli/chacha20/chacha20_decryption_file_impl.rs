@@ -64,7 +64,7 @@ impl ChaCha20DecryptionFileImpl {
                     println!("Original: {}", line);
                     println!("Result: {}", result);
                 } else {
-                    println!("{}", line);
+                    println!("{}", result);
                 }
             }
         }
