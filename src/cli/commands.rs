@@ -138,6 +138,15 @@ pub enum Commands {
         #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
         no_verbose: bool,
     },
+    /// Takes in encrypted files and decrypts it using ChaCha20.
+    ChaCha20DecryptFile {
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
+        #[arg(short, long, required = true, help = CHACHA20_KEYFILE_HELP)]
+        chacha20_keyfile: PathBuf,
+        #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
+        no_verbose: bool,
+    },
     /// Tells the user what hjlix is.
     About {},
 }
