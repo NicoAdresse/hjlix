@@ -5,6 +5,7 @@ use crate::cli::aes_gcm::aes_gcmdecryptionfile_impl::AesGcmDecryptionFileImpl;
 use crate::cli::aes_gcm::{aes_gcmstr_impl::AESGCMStrImpl, aes_gcmfile_impl::AesGcmFileImpl};
 use crate::cli::base64::base64_decryption_impl::Base64DecryptionImpl;
 use crate::cli::base64::base64_encryption_impl::Base64EncryptionImpl;
+use crate::cli::chacha20::chacha20_decryption_file_impl::ChaCha20DecryptionFileImpl;
 use crate::cli::misc::about::About;
 use crate::cli::sha2::sha2file_impl::Sha2FileImpl;
 use crate::cli::sha2::sha2str_impl::Sha2StrImpl;
@@ -150,6 +151,13 @@ pub fn run_hjlix() {
             let chacha20_file_impl = ChaCha20EncryptionFileImpl::new(files, chacha20_type, key_gen, no_verbose);
 
             if let Err(error) = chacha20_file_impl.execute() {
+                eprintln!("Error: {}", error);
+            }
+        }
+        Commands::ChaCha20DecryptFile { files, chacha20_keyfile, no_verbose } => {
+            let chacha20_decrypt_file_impl = ChaCha20DecryptionFileImpl::new(files, chacha20_keyfile, no_verbose);
+
+            if let Err(error) = chacha20_decrypt_file_impl.execute() {
                 eprintln!("Error: {}", error);
             }
         }
