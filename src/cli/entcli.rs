@@ -5,6 +5,8 @@ use crate::cli::aes_gcm::aes_gcmdecryptionfile_impl::AesGcmDecryptionFileImpl;
 use crate::cli::aes_gcm::{aes_gcmstr_impl::AESGCMStrImpl, aes_gcmfile_impl::AesGcmFileImpl};
 use crate::cli::base64::base64_decryption_impl::Base64DecryptionImpl;
 use crate::cli::base64::base64_encryption_impl::Base64EncryptionImpl;
+use crate::cli::caesar_cipher::caesar_cipher_impl::CaesarCipherEncryptionImpl;
+use crate::cli::caesar_cipher::caesar_cipher_file_impl::CaesarCipherFileImpl;
 use crate::cli::chacha20::chacha20_decryption_file_impl::ChaCha20DecryptionFileImpl;
 use crate::cli::misc::about::About;
 use crate::cli::sha2::sha2file_impl::Sha2FileImpl;
@@ -158,6 +160,20 @@ pub fn run_hjlix() {
             let chacha20_decrypt_file_impl = ChaCha20DecryptionFileImpl::new(files, chacha20_keyfile, no_verbose);
 
             if let Err(error) = chacha20_decrypt_file_impl.execute() {
+                eprintln!("Error: {}", error);
+            }
+        }
+        Commands::CaesarCipherStr { strings, shift, no_verbose } => {
+            let caesar_cipher_encryption_impl = CaesarCipherEncryptionImpl::new(strings, shift, no_verbose);
+
+            if let Err(error) = caesar_cipher_encryption_impl.execute() {
+                eprintln!("Error: {}", error);
+            }
+        }
+        Commands::CaesarCipherFile { files, shift, no_verbose } => {
+            let caesar_cipher_file_impl = CaesarCipherFileImpl::new(files, shift, no_verbose);
+
+            if let Err(error) = caesar_cipher_file_impl.execute() {
                 eprintln!("Error: {}", error);
             }
         }

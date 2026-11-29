@@ -109,6 +109,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "caesar_cipher_enc_dec"
+version = "1.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b61d2f48d2f71a311bd6af1fdc812c2effd363ceecd9d617ca93151149eee74"
+dependencies = [
+ "clap",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -301,6 +310,7 @@ dependencies = [
  "aes-gcm",
  "anyhow",
  "base64",
+ "caesar_cipher_enc_dec",
  "chacha20poly1305",
  "clap",
  "hex",
