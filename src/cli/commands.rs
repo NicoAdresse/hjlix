@@ -151,7 +151,7 @@ pub enum Commands {
     CaesarCipherStr {
         #[arg(required = true)]
         strings: Vec<String>,
-        #[arg(short, long, required = true, help = CAESARCIPHER_SHIFT_HELP)]
+        #[arg(short, long, required = true, allow_negative_numbers = true, help = CAESARCIPHER_SHIFT_HELP)]
         shift: i16,
         #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
         no_verbose: bool,
