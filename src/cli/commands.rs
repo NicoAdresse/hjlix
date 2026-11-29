@@ -147,6 +147,15 @@ pub enum Commands {
         #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
         no_verbose: bool,
     },
+    /// Takes in strings and decrypts it using Caesar Cipher.
+    CaesarCipherStr {
+        #[arg(required = true)]
+        strings: Vec<String>,
+        #[arg(short, long, required = true, help = CAESARCIPHER_SHIFT_HELP)]
+        shift: i16,
+        #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
+        no_verbose: bool,
+    },
     /// Tells the user what hjlix is.
     About {},
 }
