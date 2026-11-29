@@ -156,6 +156,7 @@ pub enum Commands {
         #[arg(short, long, default_value_t = false, help = NO_VERBOSE_HELP)]
         no_verbose: bool,
     },
+    /// Takes in files and encrypts them using Caesar Cipher.
     CaesarCipherFile {
         #[arg(required = true)]
         files: Vec<PathBuf>,
