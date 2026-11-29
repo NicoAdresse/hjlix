@@ -34,7 +34,7 @@ impl CaesarCipherFileImpl {
                     println!("Original: {}", line);
                     println!("Result: {}", result);
                 } else {
-                    println!("Result: {}", result);
+                    println!("{}", result);
                 }
             }
         }
